@@ -42,6 +42,25 @@ def test_takeout_reads_every_archive_part(tmp_path):
     assert {c.source for c in clips} == {"takeout"}
 
 
+def test_takeout_keeps_only_the_chosen_cameras(tmp_path):
+    part = zip_with(
+        tmp_path / "takeout-001.zip",
+        [
+            "Takeout/Nest/camera/structure.s/LITTERBOX/video/2026-09-13/a.mp4",
+            "Takeout/Nest/camera/structure.s/FRONTDOOR/video/2026-09-13/b.mp4",
+        ],
+    )
+    clips = list(TakeoutImporter([part], cameras={"LITTERBOX"}).clips())
+    assert [c.name for c in clips] == ["a.mp4"]
+
+
+def test_takeout_cameras_come_from_options(tmp_path):
+    part = zip_with(tmp_path / "takeout-001.zip", ["Takeout/Nest/camera/s/OTHER/video/a.mp4"])
+    options = {"paths": [str(part)], "cameras": ["LITTERBOX"]}
+    importer = DEFAULT.create(HISTORY_IMPORTER, "takeout", config(tmp_path), options)
+    assert list(importer.clips()) == []
+
+
 def test_folder_reads_clips_saved_by_hand(tmp_path):
     folder = tmp_path / "saved"
     (folder / "march").mkdir(parents=True)

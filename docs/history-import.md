@@ -4,6 +4,7 @@ Past clips of the Litter Box are training data. They are copied into the Private
 
 ```sh
 make import-history ARGS="takeout ~/Downloads/takeout-001.zip ~/Downloads/takeout-002.zip"
+make import-history ARGS="drive"
 make import-history ARGS="portability"
 make import-history ARGS="folder ~/Videos/litter-box"
 ```
@@ -23,6 +24,16 @@ Under `paths.private_data_store`:
 ## 1. Google Takeout (`takeout`)
 
 At [takeout.google.com](https://takeout.google.com) deselect everything, tick Google Nest, and export as `.zip` or `.tgz`. Pass every archive part, or the folder they were unpacked to. Every `.mp4` inside is imported, with a `<clip>.json` or `<clip>.mp4.json` beside it as its metadata. Whether Takeout includes camera clips depends on the account and region; the layout is not documented, so check the first export.
+
+An export holds every camera. Clips sit under `Takeout/Nest/camera/structure.<id>/<camera serial>/video/<date>/`. To keep only the Litter Box camera, set `cameras = ["<its serial>"]` in `[history.takeout]`; any folder name in a clip's path matches. The small `takeout-…-001` part has `archive_browser.html`, which lists the cameras and how many clips each has.
+
+### Parts saved to Google Drive (`drive`)
+
+Takeout can save the export to Google Drive instead of emailing links. A Nest export can be hundreds of GB, so `drive` downloads one part at a time into `history/downloads/drive/`, imports its clips, and deletes the part before the next one. You need free space for about one part (Takeout's part size, up to 50 GB).
+
+1. Install [rclone](https://rclone.org/install/) on the machine that reaches the NAS and run `rclone config` once to add a Google Drive remote (for example `gdrive`, read-only scope is enough). rclone keeps its own token.
+2. In `[history.drive]` set `remote = "gdrive:Takeout"` (the Drive folder with the parts) and `cameras = ["<Litter Box camera serial>"]`.
+3. Run `make import-history ARGS="drive"`. It can take many hours. Finished parts are listed in `history/downloads/drive/done.txt`, so if it stops, run it again and it carries on from the next part.
 
 ## 2. Data Portability API (`portability`)
 

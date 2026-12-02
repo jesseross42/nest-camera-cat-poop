@@ -30,7 +30,7 @@ help:
 	@echo "make format  format and auto-fix lint"
 	@echo "make test    run the tests"
 	@echo "make config  load the private config and say if it is valid"
-	@echo "make import-history ARGS=\"takeout|portability|folder [paths]\"  copy past clips to the NAS"
+	@echo "make import-history ARGS=\"takeout|drive|portability|folder [paths]\"  copy past clips to the NAS"
 	@echo "make export-detector OUT=x.onnx [SAVED_MODEL=dir]  TF detector to ONNX (train extra)"
 	@echo "make notebook  open JupyterLab on notebooks/ (train extra + notebook group)"
 	@echo "make cut-visits  cut new clips into Visits; delete old unlabeled clips over the limit"

@@ -195,3 +195,15 @@ class PortabilityApi(Protocol):
     def download(self, url: str, to: Path) -> None:
         """Save the archive at `url` to the file `to`."""
         ...
+
+
+class RemoteFolder(Protocol):
+    """A folder of files on another service, such as Google Drive, for the `drive` importer."""
+
+    def names(self) -> list[str]:
+        """The file names in the folder, sorted; raises OSError if it cannot be listed."""
+        ...
+
+    def download(self, name: str, to: Path) -> None:
+        """Save the file `name` to `to`; raises OSError if it fails."""
+        ...
