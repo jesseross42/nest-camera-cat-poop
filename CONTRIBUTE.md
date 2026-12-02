@@ -38,7 +38,9 @@ src/catpoop/
     sidecar.py          recording time from a sidecar's JSON
     mp4_time.py         recording time from the MP4 header
     options.py          read importer options
-    takeout.py          importer "takeout" (Google Takeout archives)
+    takeout.py          importer "takeout" (Google Takeout archives), optionally one camera only
+    drive.py            importer "drive" (Takeout parts in Google Drive, one part at a time)
+    rclone_folder.py    the real RemoteFolder: list and download files with rclone
     portability.py      importer "portability" (Data Portability API export)
     portability_http.py the real Data Portability API client (httpx)
     folder.py           importer "folder" (clips saved by hand)

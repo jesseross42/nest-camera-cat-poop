@@ -177,6 +177,11 @@ tunnel = "cloudflare"   # cloudflare (Cloudflare Tunnel) or tailscale (Tailscale
 # Paths given on the command line are used instead of these.
 [history.takeout]
 paths = []  # Takeout archive parts (.zip/.tgz) or the folder they were unpacked to
+# cameras = ["SERIAL"]  # keep only these cameras' folders (the Litter Box camera); all if unset
+
+[history.drive]
+remote = "gdrive:Takeout"  # rclone remote and folder holding the Takeout parts
+# cameras = ["SERIAL"]  # as in [history.takeout]
 
 [history.portability]
 resources = ["nest.camera_event"]
