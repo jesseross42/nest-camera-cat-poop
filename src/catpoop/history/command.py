@@ -14,7 +14,7 @@ from catpoop.history.run import import_history
 from catpoop.interfaces import PortabilityError
 from catpoop.registry import HISTORY_IMPORTER, default_registry
 
-IMPORTERS = ["takeout", "portability", "folder"]
+IMPORTERS = ["takeout", "drive", "portability", "folder"]
 """In the order to try them (see ADR 0001)."""
 
 

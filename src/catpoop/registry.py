@@ -88,6 +88,7 @@ DEFAULT = Registry()
 def default_registry() -> Registry:
     """`DEFAULT`, with every built-in part registered."""
     # Local: the parts import this module to register themselves.
+    import catpoop.history.drive  # noqa: PLC0415
     import catpoop.history.folder  # noqa: PLC0415
     import catpoop.history.portability  # noqa: PLC0415
     import catpoop.history.takeout  # noqa: PLC0415

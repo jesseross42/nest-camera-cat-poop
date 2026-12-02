@@ -27,26 +27,27 @@ class TakeoutImporter:
     def clips(self) -> Iterator[HistoryClip]:
         """Every clip in every part, in order."""
         for path in self.paths:
-            for clip in archive_clips(path, "takeout"):
-                if self._wanted(clip):
-                    yield clip
+            yield from camera_clips(path, "takeout", self.cameras)
 
-    def _wanted(self, clip: HistoryClip) -> bool:
-        if not self.cameras:
-            return True
+
+def camera_clips(path: Path, source: str, cameras: frozenset[str]) -> Iterator[HistoryClip]:
+    """The clips in the archive at `path` under a folder named in `cameras` (all if empty)."""
+    for clip in archive_clips(path, source):
         folders = PurePosixPath(clip.origin.split("!", 1)[-1]).parent.parts
-        return not self.cameras.isdisjoint(folders)
+        if not cameras or not cameras.isdisjoint(folders):
+            yield clip
 
 
-def _cameras_option(options: Mapping[str, Any]) -> list[str]:
+def cameras_option(name: str, options: Mapping[str, Any]) -> list[str]:
+    """The `cameras` option: camera folder names to keep, or [] for every camera."""
     cameras = options.get("cameras") or []
     if isinstance(cameras, str):
         cameras = [cameras]
     if not all(isinstance(camera, str) and camera for camera in cameras):
-        raise ConfigError("history takeout: cameras must be a list of camera folder names")
+        raise ConfigError(f"history {name}: cameras must be a list of camera folder names")
     return cameras
 
 
 @DEFAULT.part(HISTORY_IMPORTER, "takeout")
 def _create(config: Config, options: Mapping[str, Any]) -> TakeoutImporter:
-    return TakeoutImporter(paths_option("takeout", options), _cameras_option(options))
+    return TakeoutImporter(paths_option("takeout", options), cameras_option("takeout", options))
