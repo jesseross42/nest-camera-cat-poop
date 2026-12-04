@@ -116,7 +116,7 @@ def test_voice_file_must_exist(tmp_path, voice_file):
 
 def test_without_the_google_extra_says_how_to_install_it(tmp_path, voice_file, monkeypatch):
     def load(path, lead_in_seconds=0.5):
-        raise ModuleNotFoundError("No module named 'piper'", name="piper")
+        raise ModuleNotFoundError("No module named 'piper_tts'", name="piper_tts")
 
     monkeypatch.setattr(google_speaker, "load_piper", load)
     with pytest.raises(ConfigError, match="EXTRAS=google"):

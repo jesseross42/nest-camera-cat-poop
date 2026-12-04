@@ -12,7 +12,7 @@ from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
 
-import httpx
+import httpx2
 import psycopg
 import pytest
 from fake_amazon_certs import NOW, make_fake_amazon
@@ -63,7 +63,7 @@ class Server:
             self.event_log.record(event)
         self.switches.unlink(missing_ok=True)
 
-    def post(self, name: str) -> httpx.Response:
+    def post(self, name: str) -> httpx2.Response:
         body = (REQUESTS / f"{name}.json").read_bytes()
         return self.http.post("/alexa", content=body, headers=self.amazon.headers(body))
 
