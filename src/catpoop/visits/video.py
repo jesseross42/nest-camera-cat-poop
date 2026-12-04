@@ -21,7 +21,7 @@ def clip_seconds(path: Path) -> float:
             if container.duration is not None:
                 return container.duration / av.time_base
             stream = container.streams.video[0]
-            if stream.duration is not None and stream.time_base is not None:
+            if stream.duration is not None and stream.time_base:
                 return float(stream.duration * stream.time_base)
     except (av.FFmpegError, IndexError) as error:
         raise VideoError(f"{path}: {error}") from None
@@ -39,9 +39,9 @@ def read_frames(
         with av.open(str(path)) as container:
             stream = container.streams.video[0]
             origin = 0.0
-            if stream.start_time is not None and stream.time_base is not None:
+            if stream.start_time is not None and stream.time_base:
                 origin = float(stream.start_time * stream.time_base)
-            if start > 0 and stream.time_base is not None:
+            if start > 0 and stream.time_base:
                 container.seek(int((start + origin) / stream.time_base), stream=stream)
             wanted = start
             for frame in container.decode(stream):
